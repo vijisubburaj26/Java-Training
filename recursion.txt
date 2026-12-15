@@ -1,0 +1,47 @@
+import java.util.*;
+class Main{
+    public static int fact(int c,int n){
+        if(n==0){
+      System.out.println(c);
+            return 1;
+        }
+        System.out.println(n);
+        return n*fact(c+1,n-1);
+    }
+   public static void main(String arg[]){
+       Scanner sc=new Scanner(System.in);
+       int num=sc.nextInt();
+          int count=0;
+ System.out.println(fact(count,num));
+   }
+}
+
+
+
+
+LOCKER RECURSION
+import java.util.*;
+class Main{
+    public static void process(int s,int n,int p){
+       if(n==0){
+           if(s==p){
+               System.out.println("accepted");
+           }
+           else{
+                System.out.println("rejected");
+           }
+         return;
+        s=s+(n%10);
+        p=p*(n%10);
+        n=n/10;
+        process(num,sum,prd);
+          return;
+       }
+   public static void main(String arg[]){
+       Scanner sc=new Scanner(System.in);
+       int n=sc.nextInt();
+          int s=0,prd=1;
+       process(num,sum,prd);
+
+   }
+}

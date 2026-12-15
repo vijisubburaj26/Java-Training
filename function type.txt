@@ -1,0 +1,181 @@
+import java.util.*;
+class Sample
+{
+static int reverse(int n)
+{
+int rev=0;
+while(n!=0)
+{
+rev=rev*10+(n%10);
+n=n/10;
+}
+return rev;
+}
+static void check_adam(int n)
+{
+int sq=n*n;
+int r=reverse(n);
+int sqr=r*r;
+int r1=reverse(sqr);
+if(r1==sq)
+System.out.println("Adam number");
+else
+System.out.println("not Adam");
+}
+static void prime()
+{
+Scanner sc=new Scanner(System.in);
+int p=sc.nextInt();
+int c=0;
+for(int i=2;i<=Math.sqrt(p);i++)
+{
+if(p%i==0)
+{
+c++;
+break;
+}
+}
+if(c==0)
+System.out.println("Prime");
+else
+System.out.println("Not Prime");
+}
+static String check_happy()
+{
+Scanner sc=new Scanner(System.in);
+int h=sc.nextInt();
+while(h>9)
+{
+int sum=0;
+while(h>0)
+{
+sum=sum+(h%10)*(h%10);
+h=h/10;
+}
+h=sum;
+}
+if(h==1 || h==7)
+return "Happy number";
+else
+return "Not Happy";
+}
+
+public static void main(String arg[])
+{
+Scanner sc=new Scanner(System.in);
+    int ch=0;
+    do{
+System.out.println("1.Adam's Number");
+System.out.println("2.Reverse Number");
+System.out.println("3.Prime number");
+System.out.println("4.Happy number");
+        System.out.println("5.Exit");
+ch=sc.nextInt();
+switch(ch)
+{
+case 1:
+int num=sc.nextInt();
+check_adam(num);
+break;
+case 2:
+int rnum=sc.nextInt();
+System.out.println(reverse(rnum));
+break;
+case 3:
+prime();
+break;
+case 4:
+System.out.println(check_happy());
+break;
+default:
+System.out.println("Enter correct choice");
+}
+    }while(ch!=5);
+}
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+import java.util.*;
+class Main {
+    Scanner sc= new Scanner(System.in);
+    int n=2;
+    switch(n){
+    case 1:
+            public static int prime(int n){
+                if(n<=1){
+                return "not a prime ";
+                }
+            for(int i=2;i<=Math.sqrt(n);i++){
+             if(n%i==0)
+           count++;
+            } 
+            if(count==0){
+        System.out.println("prime");
+ 
+    }
+          
+    else{
+    System.out.println("not a prime");
+}
+          return n;
+            break;
+    }
+        case 2:
+            int n=sc.nextInt();
+            int original=n;
+            int rev=0;
+            while(n>0){
+                int digit=n%10;
+                rev=rev*10+digit;
+                n=n/10;
+            }
+            return original==rev;
+break;
+case 3:
+            void rev(int n){
+                int rev=0;
+ while (n > 0) {
+            int digit = n % 10;
+            rev = rev * 10 + digit;
+            n = n / 10;
+        }
+
+        System.out.println("Reverse = " + rev);
+
+    break;
+
+case 4:
+              int n = sc.nextInt();
+
+        if (n%2==0) {
+            System.out.println("Even Number");
+        } 
+        else {
+            System.out.println("Odd Number");
+        }
+    break;
+default:
+    {
+    System.out.println("invalid choice")
+    }
+
+    public static void main(String[] args) {
+       Scanner sc = new Scanner(System.in);
+        Main obj = new Main();
+        System.out.println("1.prime number");
+ System.out.println("2.palindrome");
+         System.out.println("3.reverse number");
+         System.out.println("4.odd number")
+    }
+}

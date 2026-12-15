@@ -1,0 +1,26 @@
+import java.util.*;
+class Main{
+    static int rev=0;
+    public static void reverse(int n){
+       if(n==0){
+               System.out.println(rev);
+           return ;
+       }
+          int digit=n%10;
+           rev=rev*10+digit;
+        n=n/10;
+               reverse(n);
+     return;
+       }
+   public static void main(String arg[]){
+       Scanner sc=new Scanner(System.in);
+       int n=sc.nextInt();
+       
+       reverse(n);
+   }
+}
+
+
+    
+123
+321
