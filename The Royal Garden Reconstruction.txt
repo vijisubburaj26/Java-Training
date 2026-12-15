@@ -1,0 +1,62 @@
+// Online Java Compiler (Editor)
+The Royal Garden Reconstruction
+
+Difficulty: Hard
+
+Problem Statement
+
+Alexander, a landscape architect, is appointed to reconstruct a circular garden surrounding an ancient palace. The garden contains a circular fountain at its center, surrounded by a walking pathway of uniform width. The remaining portion of the garden is reserved for planting grass.
+
+The palace manager, Isabella, decides to purchase decorative tiles for the walking pathway and grass for the remaining garden. The cost of installing tiles and planting grass varies according to the area occupied by each section.
+
+Given the radius of the entire garden, the radius of the fountain, the width of the walking pathway, and the installation cost per square metre for both materials, help Alexander prepare a detailed expenditure report.
+
+R – Garden radius, r – Fountain radius, w – Pathway width
+
+Input Format
+
+Five numbers representing:
+
+GardenRadius FountainRadius PathWidth TileCost GrassCost
+
+
+
+import java.util.*;
+class Main {
+    public static void main(String[] args) {
+       Scanner sc=new Scanner(System.in);
+        double gr=sc.nextDouble();
+        double fr=sc.nextDouble();
+          double pw=sc.nextDouble();
+        double tc=sc.nextDouble();
+        double gc=sc.nextDouble();
+        
+       double ga=Math.PI*gr*gr;
+       double fa=Math.PI*fr*fr;
+       double pa=Math.PI*(fr+pw)*(fr+pw)-fa;
+        double gra=ga-(pa+fa);
+        double total=(pa*tc)+(gra*gc);
+
+        System.out.printf("pathway area:%.2f \n",pa);
+        System.out.printf("grass area:%.2f \n",gra);
+        System.out.printf("total cost:%.2f \n",total);
+        
+    }
+}
+    
+
+
+
+OUTPUT
+
+20
+5
+3
+100
+50
+pathway area:122.52 
+grass area:1055.58 
+total cost:65030.97 
+
+            
+         

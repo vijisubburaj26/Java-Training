@@ -1,0 +1,19 @@
+// Online Java Compiler (Editor)
+// Write and run Java online using this editor.
+
+class Main {
+    public static void main(String[] args) {
+        int i=0,j=0;
+        l1:while(i<6){
+            i++;
+            while(j<5){
+                j++;
+                if(j==3)
+                    break l1;
+                System.out.println(i+" ");
+            }
+        }
+    }
+}
+            
+         

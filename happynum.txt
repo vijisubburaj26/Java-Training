@@ -1,0 +1,33 @@
+The Endless Energy Machine
+
+Problem Statement:
+
+Dr. Vikram and his research assistants, Elena and Joshua, are developing an experimental machine that transforms numerical energy codes. Whenever a number is supplied to the machine, it separates the individual digits, calculates the square of each digit, and combines the results by adding them together. The newly generated value is then supplied back into the machine, and the same transformation continues repeatedly.
+
+During their experiments, Elena discovers that certain energy codes eventually produce the value 1, while others repeatedly generate the same sequence of values without ever reaching 1. The research team considers a machine stable only when its energy code eventually reaches 1. Joshua is assigned to develop a program that determines whether a given energy code leads to a stable condition or becomes trapped in an endless cycle.
+
+Help Joshua develop a Java program that displays Stable if the transformation eventually reaches 1; otherwise, display Unstable.
+
+
+
+
+import java.util.*;
+class Main {
+    public static void main(String[] args) {
+        Scanner sc=new Scanner(System.in);
+      int n=sc.nextInt();
+        while(n>9){
+        int sum=0;
+            while(n>0)
+                {
+     sum=sum+(n%10)*(n%10);
+        n=n/10;
+}
+            n=sum;
+        }
+        if(n==1||n==7)
+            System.out.println("Stable");
+        else
+            System.out.println("not stable");
+    }
+}

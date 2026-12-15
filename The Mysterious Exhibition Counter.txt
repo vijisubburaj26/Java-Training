@@ -1,0 +1,42 @@
+The Mysterious Exhibition Counter
+
+Difficulty: Intermediate
+
+Problem Statement:
+
+At a science exhibition, Professor Fernandez demonstrates a machine that performs repeated numerical transformations. Whenever a positive integer is entered, the machine separates its individual digits and adds them together.
+
+If the resulting value contains more than one digit, the machine repeats the same operation using the newly generated value. The transformation continues until only a single-digit value remains.
+
+A student named Shalini wants to recreate this machine using Java. In addition to displaying the final value, she wants the application to calculate how many transformations were required.
+
+Given the initial number, help Shalini implement the numerical transformation machine.
+
+
+
+
+import java.util.*;
+class Main {
+    public static void main(String[] args) {
+       Scanner sc=new Scanner(System.in);
+        int a=sc.nextInt();
+       int tf=0;
+        while(a>9)
+            {
+                int sum=0;
+                while(a>0){
+                sum=sum+(a%10);
+                    a=a/10;
+            }
+              a=sum;
+                count++;
+            }
+        System.out.println("final value"+a);
+        System.out.println("transformation"+count);
+    }
+            }    
+    
+
+
+            
+         

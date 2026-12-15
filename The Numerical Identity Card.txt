@@ -1,0 +1,52 @@
+The Numerical Identity Card
+
+Difficulty: Intermediate
+
+Problem Statement:
+
+A government organization introduces a special identification card for participants attending a mathematics competition. Each participant receives a positive numerical identification code.
+
+The verification officer, Mr. Dinesh, examines the code by adding all its individual digits. He then divides the original identification number by the calculated digit total. If the division produces no remainder, the identification card is accepted.
+
+His colleague, Victoria, wants to automate the verification process to handle a large number of participants efficiently.
+
+Given an identification number, help Victoria calculate its digit total and determine whether the identification card is accepted.
+
+
+
+import java.util.*;
+class Main {
+    public static void main(String[] args) {
+       Scanner sc=new Scanner(System.in);
+        int a=sc.nextInt();
+     while(a>0){
+         int sum=0,num=0;
+         sum=sum+(a%10);
+         num=a/sum;
+         if(num%2==0)
+         System.out.println("Accepted"); 
+         else
+             System.out.println("rejected");
+     }
+              System.out.println("digit total"+sum);
+    }
+}
+    
+
+
+ERROR            
+
+
+
+Sample Input 1:
+
+18
+
+Sample Output 1:
+
+Digit Total: 9
+
+Accepted
+
+
+         

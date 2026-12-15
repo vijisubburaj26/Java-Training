@@ -1,0 +1,53 @@
+The Forgotten Locker Combination
+
+Difficulty: Easy to Intermediate
+
+Problem Statement:
+
+A college library provides numerical lockers to students for storing their personal belongings. A student named Abhishek forgets his locker combination but remembers that it was generated from another number written in his notebook.
+
+The librarian, Mrs. Margaret, explains that the locker combination was created by identifying the largest and smallest digits in the original number and calculating their difference.
+
+Abhishek wants to develop a small Java application that examines the original number, identifies its largest and smallest digits, and calculates the locker combination.
+
+Help Abhishek recover the required combination.
+
+
+import java.util.*;
+class Main {
+    public static void main(String[] args) {
+       Scanner sc=new Scanner(System.in);
+        int a=sc.nextInt();
+      int max=0,min=9;
+        for(int i=0;i<=a;i++){
+        while(a>0){
+           int num=0;
+            num=a%10;
+        
+            if(num>max){
+                max=num;
+            }
+            if(num<min){
+                min=num;
+                a=a/10;
+            }
+        }
+        System.out.println("Largest number"+max);
+        System.out.println("Smallest"+min);
+     System.out.println("combination"+(max-min));
+    }
+            
+    }
+}
+    
+
+OUTPUT
+
+
+4578
+Largest number8
+Smallest4
+combination4
+
+            
+         

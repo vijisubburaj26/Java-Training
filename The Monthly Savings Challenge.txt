@@ -1,0 +1,42 @@
+The Monthly Savings Challenge
+
+Problem Statement:
+
+Two friends, Ashwin and Peter, are planning to purchase a new bicycle. Ashwin decides to follow a savings strategy in which he deposits a certain amount on the first day and increases his daily contribution by a fixed amount on every subsequent day.
+
+Peter wants to know how much money Ashwin will accumulate after following this strategy for a specified number of days. Instead of calculating the amount manually every day, he decides to develop a Java application.
+
+Given the initial savings amount, the daily increment, and the number of days, help Peter calculate the total accumulated savings and the amount deposited on the final day.
+
+Input Format: Three integers representing the initial amount, daily increment, and number of days.
+
+
+
+import java.util.*;
+class Main {
+    public static void main(String[] args) {
+       Scanner sc=new Scanner(System.in);
+        int amt=sc.nextInt();
+        int inc=sc.nextInt();
+        int ld=sc.nextInt();
+        int i=0,tot=0;
+        while(i<ld){
+        tot=tot+amt;
+       amt=amt+inc;
+            i++;
+        }
+            System.out.println("total savings"+tot);
+         System.out.println("Last Day Savings:"+(amt-inc));
+        
+        }
+    
+    }
+
+
+OUTPUT:
+
+100
+20
+5
+total savings700
+Last Day Savings:180
