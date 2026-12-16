@@ -1,0 +1,23 @@
+import java.util.*;
+class Main {
+                               
+    public static void main(String[] args) {
+        Scanner sc=new Scanner(System.in);
+        int num=sc.nextInt();
+        int arr[]=new int[num];
+          for(int i=0;i<num;i++)
+            arr[i]=sc.nextInt();
+                int l=sc.nextInt();
+         int sum=0;
+        for(int i=0;i<num;i++){
+            while(num>0){
+               if( num%10==l){
+                sum=sum+arr[i];
+        }
+                break;
+            }
+        }
+       num=num/10;
+System.out.println(sum);
+    }
+}

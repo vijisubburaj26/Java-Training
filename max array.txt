@@ -1,0 +1,139 @@
+TIME COMPLEXITY : O(n)
+
+
+import java.util.*;
+class Main {
+     public static void main(String[] args) {
+        Scanner sc=new Scanner(System.in);
+        int num=sc.nextInt();
+        int arr[]=new int[num];
+          for(int i=0;i<num;i++)
+            arr[i]=sc.nextInt();
+            int max=Integer.MIN_VALUE,mi=-1;
+             for(int i=0;i<num;i++){
+               if(max<arr[i]){
+                  max=arr[i];
+                 mi=i;
+               }
+             }
+          
+            max=Integer.MIN_VALUE;
+            for(int i=0;i<num;i++){
+              if(max<arr[i] && i!=mi)
+                max=arr[i];
+          }
+             System.out.println(max);
+          }
+     }   
+              
+  
+
+     
+        
+
+
+
+
+    
+         4
+55
+55
+66
+66
+66
+
+
+
+
+
+
+
+
+second max method
+
+import java.util.*;
+class Main {
+     public static void main(String[] args) {
+        Scanner sc=new Scanner(System.in);
+        int num=sc.nextInt();
+        int arr[]=new int[num];
+          for(int i=0;i<num;i++)
+            arr[i]=sc.nextInt();
+            int max=Integer.MIN_VALUE,smax=Integer.MIN_VALUE;
+             for(int i=0;i<num;i++){
+               if(max<arr[i]){
+                  smax=max;
+                 max=arr[i];
+               }
+               else if(smax<arr[i]&&max>arr[i])
+                 smax=arr[i];
+             }
+         
+             System.out.println(smax);
+          }
+     }   
+              
+  
+
+     
+        
+
+
+
+
+    
+         4
+23
+23
+23
+0
+0
+
+
+
+KTH MAX
+
+
+
+import java.util.*;
+class Main {
+     public static void main(String[] args) {
+        Scanner sc=new Scanner(System.in);
+        int num=sc.nextInt();
+        int arr[]=new int[num];
+          for(int i=0;i<num;i++)
+            arr[i]=sc.nextInt();
+       int k=sc.nextInt();
+            int b[]=new int[num];
+       int max=0,mi=0;
+       for(int i=0;i<k;i++){
+         for(int j=0;j<num;j++){
+          max=Integer.MIN_VALUE;
+           mi=-1;
+           for(int j=0;j<num;j++)
+             {
+               if(b[j]==0 && max<arr[j]){
+                 max=arr[j];
+                 mi=j;
+               }
+             }
+           b[mi]=1;
+           System.out.println(Arrays.toString(b));
+         }
+            System.out.println(max);
+         }
+       }
+          
+          }
+        
+              
+
+
+     
+        
+
+
+
+
+    
+         
