@@ -1,0 +1,189 @@
+The Ocean Exploration Mission (Number of Islands)
+
+Concepts: 2D array traversal, DFS, BFS, recursion and connected components.
+
+Problem Statement
+
+A marine research organization sends a team of explorers consisting of Dr. Anderson, Nivetha, and Christopher to investigate an unexplored region of the Pacific Ocean.
+
+Using satellite technology, the researchers generate a rectangular geographical map of the region. Every position in the map is represented by one of two values:
+
+The value 1 represents a portion of land, while the value 0 represents a portion of water.
+
+During their investigation, the researchers discover that several neighboring land portions belong to the same geographical region. Two land portions are considered connected if they share a common horizontal or vertical boundary.
+
+Land portions that touch only at their corners are not considered connected.
+
+The research organization wants to determine how many independent land regions exist in the geographical map. Every connected group of land portions must be counted as a single island, regardless of its size or shape.
+
+Write a Java program to help the researchers determine the total number of independent islands present in the given map.
+
+Island identification visualizer
+
+Map 1Map 2Map 3Map 4
+
+Number of islands3
+
+Water
+
+Island 1
+
+4 land cells
+
+Island 2
+
+1 land cells
+
+Island 3
+
+2 land cells
+
+Each differently colored region represents a separate island. Diagonal connections are not considered.
+
+Input Format
+
+The first line contains two integers R and C representing the number of rows and columns in the geographical map.
+
+The next R lines contain C space-separated integers consisting of only 0 and 1.
+
+Output Format
+
+Print a single integer representing the total number of independent islands.
+
+Sample Input 1:
+
+4 5
+
+1 1 0 0 0
+
+1 1 0 0 0
+
+0 0 1 0 0
+
+0 0 0 1 1
+
+Sample Output 1:
+
+3
+
+Sample Input 2:
+
+3 3
+
+1 0 1
+
+0 1 0
+
+1 0 1
+
+Sample Output 2:
+
+5
+
+Sample Input 3:
+
+3 3
+
+1 1 1
+
+1 0 1
+
+1 1 1
+
+Sample Output 3:
+
+1
+
+
+
+
+
+
+import java.util.*;
+public class Main {
+    public static void island(int arr[][], int i, int j,int n, int m){
+      if(i<0 || j<0 || i>=n || j>=m || arr[i][j]==0)
+      return ;
+        arr[i][j]=0;
+        island(arr,i-1,j, n, m);
+        island(arr,i+1,j, n, m);
+        island(arr,i,j-1, n, m);
+        island(arr,i,j+1, n, m);
+      }
+    
+    public static void main(String[] args) {
+        Scanner sc = new Scanner(System.in);
+        int n=sc.nextInt();
+        int m=sc.nextInt();
+        int arr[][]=new int[n][m];
+      int res=0;
+        for(int i=0;i<n;i++){
+          for(int j=0;j<m;j++){
+            arr[i][j]=sc.nextInt();
+          }
+        }
+        for(int i=0;i<n;i++){
+          for(int j=0;j<m;j++){
+           if(arr[i][j]==1)
+           island(arr,i,j,n,m);
+            res++;
+          }
+        }
+    }
+}
+
+
+
+
+ERROR
+
+
+import java.util.*;
+class Main{
+  public static void process(int arr[][],int i,int j,int m,int n){
+   // int arr[][],i,j,m,n;
+    if(i<0||j<0||i>=n||i>=m||arr[i][j]==0)
+      return;
+   arr[i][j]=0;
+    process(arr,i-1,j,m,n);
+       process(arr,i+1,j,m,n);
+       process(arr,i,j-1,m,n);
+       process(arr,i,j+1,m,n);
+     process(arr,i-1,j+1,m,n);
+     process(arr,i+1,j-1,m,n);
+     process(arr,i-1,j,m,n);
+     process(arr,i-1,j,m,n);
+    }
+  
+public static void main(String[]args){
+    Scanner sc =new Scanner(System.in);
+  int m =sc.nextInt();
+    int n =sc.nextInt();
+  int arr[][] = new int[m][n];
+  int res=0;
+    for(int i=0;i<m;i++){
+        for(int j=0;j<n;j++){
+         
+            arr[i][j]=sc.nextInt();
+        }
+    }
+  for(int i=0;i<m;i++){
+        for(int j=0;j<n;j++){
+      if(arr[i][j]==1)
+       process(arr,i,j,m,n);
+     res++;
+    }
+       System.out.println(res);
+ 
+}
+}
+}
+
+
+
+
+
+
+4 if
+fresh ---- roten
+time coutn++

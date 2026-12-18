@@ -1,0 +1,141 @@
+The Supermarket Sales Investigation
+
+Problem Statement
+
+Jennifer manages a supermarket named FreshMart, where the daily sales amounts are recorded continuously throughout the month. During a monthly review, her financial advisor, Karthik, suggests identifying the days on which the supermarket performed better than its overall average.
+
+Jennifer wants to know how many days generated sales strictly greater than the average sales amount and how much revenue was collectively generated on those particular days. She also wants to display the average daily sales amount as part of the financial report.
+
+Given the sales records for N consecutive days, help Jennifer generate the required report.
+
+Input Format
+
+The first line contains an integer N representing the number of days.
+
+The second line contains N space-separated integers representing daily sales amounts.
+
+Output Format
+
+Print the average sales amount rounded to two decimal places, the number of days exceeding the average, and the total sales generated on those days, separated by spaces.
+
+Sample Input 1:
+5
+100 200 300 400 500
+
+Sample Output 1:
+300.00 2 900
+
+Sample Input 2:
+4
+50 50 50 50
+
+Sample Output 2:
+50.00 0 0
+
+Sample Input 3:
+5
+10 20 30 40 60
+
+Sample Output 3:
+32.00 2 100
+
+
+
+
+
+import java.util.Scanner;
+
+public class Main {
+    public static void main(String[] args) {
+        Scanner scanner = new Scanner(System.in);
+        //if (!scanner.hasNextInt()) {
+          //  return;
+        //}
+        int n = scanner.nextInt();
+        long[] sales = new long[n];
+        long totalSum = 0;
+
+        for (int i = 0; i < n; i++) {
+            sales[i] = scanner.nextLong();
+            totalSum += sales[i];
+        }
+        double average = (double) totalSum / n;
+        int daysAverage = 0;
+        long highSales = 0;
+
+        for (int i = 0; i < n; i++) {
+            if (sales[i] > average) {
+                daysAverage++;
+                highSales += sales[i];
+            }
+        }
+        System.out.printf("%.2f %d %d%n", average, daysAverage, highSales);
+    }
+}
+
+
+
+
+
+The Museum's Missing Artifact
+
+Problem Statement
+
+An international museum managed by Dr. Elizabeth receives a collection of historical artifacts numbered consecutively from 1 to N. During transportation, exactly one artifact disappears from the collection.
+
+The remaining artifacts arrive in an unordered arrangement, making it difficult for the museum assistant, Naveen, to identify the missing artifact by manually examining the identification numbers.
+
+The museum director confirms that none of the remaining identification numbers are duplicated and every number belongs to the original collection.
+
+Given the original collection size and the identification numbers of the received artifacts, help Naveen identify the missing artifact.
+
+Input Format
+
+The first line contains N, the original number of artifacts.
+
+The second line contains N − 1 distinct identification numbers.
+
+Output Format
+
+Print the missing artifact identification number.
+
+Sample Input 1:
+5
+1 2 4 5
+
+Sample Output 1:
+3
+
+Sample Input 2:
+6
+6 1 2 3 4
+
+Sample Output 2:
+5
+
+Sample Input 3:
+4
+2 3 4
+
+Sample Output 3:
+1
+
+
+
+
+import java.util.Scanner;
+
+public class Main {
+    public static void main(String[] args) {
+        Scanner scanner = new Scanner(System.in);
+       
+        long n = scanner.nextLong();
+        long Sum = n * (n + 1) / 2;
+        long actualSum = 0;
+        for (int i = 0; i < n - 1; i++) {
+            actualSum += scanner.nextLong();
+        }
+        long Artifact = Sum - actualSum;
+        System.out.println(Artifact);
+    }
+}
