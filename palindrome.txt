@@ -1,0 +1,60 @@
+import java.util.*;
+class Main{
+public static void main(String[]args){
+    Scanner sc =new Scanner(System.in);
+         String s1=sc.nextLine();
+    String  srev="";
+    for(int i=0;i<s1.length();i++)
+        srev=s1.charAt(i)+srev;
+    int flag=0;
+    for(int i=0;i<s1.length();i++){
+        if(s1.charAt(i)!=srev.charAt(i)){
+            flag=1;
+            break;
+        }
+    }
+    if(flag==0)
+        System.out.println("palindrome");
+    else
+        System.out.println("not palindrome");
+}
+}
+
+
+
+
+madam
+palindrome
+
+
+
+
+
+
+
+
+
+
+OPTIMISE WAY OF PALINDROME 
+
+
+
+import java.util.*;
+class Main{
+public static void main(String[]args){
+    Scanner sc =new Scanner(System.in);
+         String s1=sc.nextLine();
+  int left=0,right=s1.length()-1,flag=0;
+       while(left<right){
+           if(s1.charAt(1)!=s1.charAt(right)){
+                flag=1;
+            break;
+        }
+    }
+    if(flag==0)
+        System.out.println("palindrome");
+    else
+        System.out.println("not palindrome");
+}
+}
+

@@ -1,0 +1,64 @@
+Problem 3: The Unique Product Identification
+
+Concepts: Character frequency and first non-repeating character.
+
+Problem Statement
+
+A manufacturing company managed by Richard assigns a textual identification code to every product. During a quality inspection, the company introduces a special identification system that selects the first character appearing exactly once in a product's code.
+
+The quality control officer, Harini, notices that some codes contain repeated characters throughout their entire length, making it impossible to identify a suitable character.
+
+Given a product identification code, determine the first character eligible for the special identification system and its original position.
+
+Input Format
+
+A single string S containing lowercase English letters.
+
+Output Format
+
+Print the first non-repeating character and its zero-based index, separated by a space.
+
+If no such character exists, print -1.
+
+Sample Input 1:
+
+leetcode
+
+Sample Output 1:
+
+l 0
+
+Sample Input 2:
+
+aabbcddee
+
+Sample Output 2:
+
+c 4
+
+
+
+import java.util.*;
+class Main{
+public static void main(String[]args){
+    Scanner sc =new Scanner(System.in);
+         String s1=sc.nextLine();
+    int freq[]=new int[26];
+    for(int i=0;i<s1.length();i++){
+        char ch=s1.charAt(i);
+        freq[ch-'a']++;
+    }
+    for(int i=0;i<s1.length;i++){
+        char ch=s1.charAt(i);
+        if(freq[ch-'a']==1){
+               System.out.print(ch+" ");
+      System.exit(0);
+        }
+    }
+        System.out.println();
+    }
+}
+        
+            
+
+

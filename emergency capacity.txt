@@ -1,0 +1,79 @@
+The Railway Cargo Loading Challenge
+
+Problem Statement
+
+A railway logistics corporation managed by Jonathan transports cargo containers of different weights using a specially designed cargo train.
+
+The containers arrive at the loading station in a predetermined sequence, and their order cannot be changed. Each day, the train transports a consecutive group of containers whose combined weight does not exceed its carrying capacity.
+
+A container cannot be divided into smaller portions, and every container must be transported within D days.
+
+The production manager, Madhumitha, wants to hire a train with the smallest possible carrying capacity because hiring costs increase with capacity.
+
+Given the container weights and the maximum permitted delivery duration, determine the minimum train capacity required to complete the transportation.
+
+Input Format
+
+The first line contains two integers N and D representing the number of containers and the maximum permitted delivery duration.
+
+The second line contains N container weights.
+
+Output Format
+
+Print the minimum carrying capacity required to transport all containers within D days.
+
+Sample Input 1:
+10 5
+1 2 3 4 5 6 7 8 9 10
+
+Sample Output 1:
+15
+
+Sample Input 2:
+6 3
+3 2 2 4 1 4
+
+Sample Output 2:
+6
+
+
+
+import java.util.*;
+class Solution {
+    public static void main(String []arg){
+          Scanner sc =new Scanner(System.in);
+   int n =sc.nextInt();
+          int D=sc.nextInt();
+  int arr[]= new int[n];
+          int minc=0;
+          for(int i=0;i<n;i++){
+       arr[i]=sc.nextInt();
+            minc=Math.max(minc,arr[i]);
+          }
+           while(true){
+          int load=0,days=1;
+               
+            for(int c:arr){
+                  if(load+c>minc){
+                        days++;
+                        load=0;
+                  }
+                  load=load+c;
+            }
+                 if(days<=D)
+                       break;
+                 else{
+                      minc++; 
+                       continue;
+                 }
+}
+          System.out.println(minc);
+    }
+}
+
+
+
+
+10 5
+1 2 3 4 5 6 7 8 9 10
+15

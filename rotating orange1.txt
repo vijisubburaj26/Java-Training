@@ -1,0 +1,89 @@
+Scanner sc=new Scanner(System.in);
+       int n=sc.nextInt();
+            int arr[]=new int[n];
+        for(int i=0;i<n;i++)
+            arr[i]=sc.nextInt();
+        int left=0,right=0,maxArea=1;
+    
+        while(left>right){
+            int height=Math.min(left,right);
+           int  width=right-left;
+            int area=height*width;
+            maxArea=Math.max(left,right);
+            if(arr[left]<arr[right])
+                left++;
+            else
+                right--;
+        }
+        System.out.println(maxArea);
+    }
+}
+
+
+
+
+import java.util.*;
+class Solution {
+    public static void main(String []arg){
+          Scanner sc =new Scanner(System.in);
+  int m =sc.nextInt();
+    int n =sc.nextInt();
+  int arr[][] = new int[m][n];
+  int fresh=0,min=0;
+    for(int i=0;i<m;i++){
+        for(int j=0;j<n;j++){
+            arr[i][j]=sc.nextInt();
+      if(arr[i][j]==1)
+            fresh++;
+        }
+    }
+    if(fresh==0)
+        System.out.println(min);
+        else
+        {
+            boolean rotten=true;
+            while(rotten){
+            rotten=false;
+        for(int i=0;i<m;i++){
+           for(int j=0;j<n;j++){
+            if(arr[i][j]==2)
+            if(i>=0 && arr[i+1][j]==1){
+                arr[i+1][j]=3;
+                fresh--;
+                rotten=true;
+            }
+             if(i>=0 && arr[i-1][j]==1){
+                arr[i-1][j]=3;
+                fresh--;
+                rotten=true;
+            }
+             if(j>=0 && arr[i][j+1]==1){
+                arr[i][j+1]=3;
+                fresh--;
+                rotten=true;
+            }
+                         if(j>=0 && arr[i][j-1]==1){
+                arr[i][j-1]=3;
+                fresh--;
+                rotten=true;
+            }
+        }
+        
+    }
+}
+              for(int i=0;i<m;i++){
+                     for(int j=0;j<n;j++){
+                        if(arr[i][j]==3)
+                        arr[i][j]=2;
+                     }
+              }
+              if(rotten==true)
+                  min++;
+        }
+        if(fresh==0)
+        System.out.println(min);
+        else
+        System.out.println(-1);
+    }
+}
+
