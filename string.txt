@@ -1,0 +1,46 @@
+
+import java.util.*;
+class Main{
+    public static void main(String arg[]){
+        Scanner sc=new Scanner(System.in);
+        String s1=sc.next();
+       // int freq[]=new int[26];
+        String res="",temp="";
+        int i=0,j=0,len=s1.length();
+        while(j<len){
+           // System.out.println(i+" "+j);
+            char ch=s1.charAt(j);
+            if(ch>='0'&& ch<='9'){
+               int lt=temp.length();
+                if(lt==0 && j<len){
+                    temp=temp+s1.substring(i,j);
+        
+                else{
+                    int n=0;
+                
+         //   char ch1=s1.charAt(j);
+                    while(j<len && s1.charAt(j)>='0'&& s1.charAt(j)<='9'){
+                       
+                        n=n*10+(s1.charAt(j)-'0');
+                        j++;
+                    }
+                        while(n>0){
+                            res=res+temp;
+                            n--;
+                        }
+                    i=j;
+                    temp="";
+                }
+            }
+        
+                else
+                j++;
+        
+        
+        }
+    System.out.println();
+}
+}
+
+
+
