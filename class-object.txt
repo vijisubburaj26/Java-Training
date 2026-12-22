@@ -1,0 +1,43 @@
+import java.util.*;
+
+class Main {
+    int no,u;
+    String n;
+    public void setDetails(int no1,String n1,int u1){
+      no=no1;
+        n=n1;
+        u=u1;
+           }
+           public double calculateBill(){
+               double tot=0;
+               if(u>200){
+                   u=u-200;
+                   tot=tot+(units*5)+550;
+           }
+              else if(units<=200 && u>=101){
+                 units=units-100;
+                  tot=tot+(units*3)+250;
+               }
+               else{
+                  tot=tot+50;
+       }
+               return tot;
+           }
+    public void displayBill(){
+        System.out.println(id+" "+name+" ");
+        System.out.println("%.2f ",calculateBill());
+    }
+    
+    public static void main(String[] args) {
+        Scanner sc=new Scanner(System.in);
+        int num=sc.nextInt();
+        String n1=sc.nextInt();
+        int u1=sc.nextInt();
+          Main bill=new Main();
+        bill.setDetails(int num,String n1,int u1);
+       
+        bill.displayBill();
+          
+     
+        }
+}
