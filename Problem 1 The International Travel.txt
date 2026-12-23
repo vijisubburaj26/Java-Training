@@ -1,0 +1,201 @@
+Problem 1: The International Travel Expense Management System
+Difficulty: Intermediate
+
+Concepts: Method overloading, different numbers of parameters, return values and conditional statements.
+
+Problem Statement
+An international travel agency managed by Mr. Christopher provides customized travel packages for individuals, families and corporate organizations.
+
+The travel expenses vary depending on the services selected by customers. Some customers require only transportation, while others require accommodation and food arrangements.
+
+The agency charges ₹12 per kilometre for transportation, ₹1500 per day for accommodation and ₹500 per person per day for food.
+
+Customers whose total travel expenses reach or exceed ₹10000 receive a 10% discount on their entire travel expense.
+
+The travel coordinator, Ananya, wants to develop a unified expense calculation system that accepts different combinations of travel requirements without maintaining separate method names for each package.
+
+Given the travel requirements, calculate the original travel expense, discount and final payable amount.
+
+Class and Method Requirements
+Define a class named TravelExpense.
+
+Implement the following overloaded methods:
+
+double calculateExpense(int distance) – Calculates transportation expenses.
+
+double calculateExpense(int distance, int days) – Calculates transportation and accommodation expenses.
+
+double calculateExpense(int distance, int days, int persons) – Calculates transportation, accommodation and food expenses.
+
+Additional methods:
+
+double calculateDiscount(double amount)
+
+double calculateFinalAmount(double amount)
+
+Input Format
+The first line contains an integer T representing the package type.
+
+T = 1: Transportation only.
+
+T = 2: Transportation and accommodation.
+
+T = 3: Transportation, accommodation and food.
+
+The second line contains the corresponding parameters.
+
+Output Format
+The first line contains the original travel expense.
+
+The second line contains the discount amount.
+
+The third line contains the final payable amount.
+
+Display all monetary values rounded to two decimal places.
+
+Sample Input 1:
+
+1
+100
+
+Sample Output 1:
+
+1200.00
+0.00
+1200.00
+
+Sample Input 2:
+
+2
+200 3
+
+Sample Output 2:
+
+6900.00
+0.00
+6900.00
+
+Sample Input 3:
+
+3
+300 4 2
+
+Sample Output 3:
+
+13600.00
+1360.00
+12240.00
+
+Sample Input 4:
+
+1
+1000
+
+Sample Output 4:
+
+12000.00
+1200.00
+10800.00
+
+Sample Input 5:
+
+2
+500 4
+
+Sample Output 5:
+
+12000.00
+1200.00
+10800.00
+
+Sample Input 6:
+
+3
+250 2 4
+
+Sample Output 6:
+
+10000.00
+1000.00
+9000.00
+
+Constraints
+1 ≤ T ≤ 3
+
+1 ≤ distance ≤ 10000
+
+1 ≤ days ≤ 365
+
+1 ≤ persons ≤ 100
+
+All three expense calculation methods must have the same name.
+
+Discount calculation must be performed using a separate method.
+
+Accommodation charges are calculated per day, not per person.
+
+Expected time complexity: O(1).
+
+Expected auxiliary space complexity: O(1).
+
+
+
+
+
+import java.util.*;
+class Sample{
+    double calculateDiscount(double amount){
+        if(tot>=10000)
+            tot1=tot%10;
+        dis=tot-tot1;
+        return dis;
+    }
+    double calculateFinalAmount(double amount){
+        
+    }
+    double calculateExpense(int distance){
+       return distance*calculateFinalAmount*calculateDiscount;
+    }
+    double calculateExpense(int distance, int days){
+        return distance*days*calculateFinalAmount*calculateDiscount;
+    }
+    double calculateExpense(int distance, int days, int persons){
+        return distance*days*person*calculateFinalAmount*calculateDiscount;
+    }
+public static void main(String arg[]){
+        Scanner sc=new Scanner(System.in);
+        int n=sc.nextInt();
+     int t1=0,t2=0,t3=0,tot=0;
+    Sample obj=new Sample();
+    for(int i=0;i<n;i++){
+        int ch=sc.nextInt();
+       switch(ch){
+           case 1:
+               int dist=sc.nextInt();
+               t1=obj.calculateExpense(dist);
+               tot+=t1;
+               break;
+                  case 2:
+               int acd=sc.nextInt();
+               t2=obj.calculateExpense(acd);
+               tot+=t2;
+               break;
+                  case 3:
+               int fd=sc.nextInt();
+               t3=obj.calculateExpense(fd);
+               tot+=t3;
+               break;
+       }
+    }
+    if(t1!=0)
+        System.out.println(t1);
+    if(t2!=0)
+        System.out.println(t2);
+if(t3!=0)
+         System.out.printf("%.2f\n",t3);
+    System.out.printf("%.2f\n",fa);
+
+
+    }
+    }
+}

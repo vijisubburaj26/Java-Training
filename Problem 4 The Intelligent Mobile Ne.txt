@@ -1,0 +1,163 @@
+Problem 4: The Intelligent Mobile Network Subscription System
+Difficulty: Intermediate
+Concepts: Default constructor, parameterized constructors, constructor overloading and constructor chaining.
+Problem Statement
+A telecommunications organization managed by Christopher introduces a flexible mobile network subscription system.
+Customers can activate a subscription using a default configuration or customize their monthly data and calling requirements.
+The organization provides the following default subscription:
+Subscription attribute	Default value
+Customer name	Guest
+Monthly data allowance	20 GB
+Monthly calling allowance	100 minutes
+The monthly subscription charge consists of a fixed service charge of ₹99, a data charge of ₹10 per GB and a calling charge of ₹0.50 per minute of allocated calling allowance.
+When customers exceed their allocated data or calling allowance, additional charges are applied.
+Extra data usage costs ₹15 per GB, while extra calling usage costs ₹1 per minute.
+The organization wants every subscription object to be initialized correctly regardless of how much information is provided during registration.
+Class and Method Requirements
+Define a class named MobileSubscription.
+Instance variables:
+•	String customerName
+•	int dataAllowance
+•	int callingAllowance
+Overloaded constructors:
+•	MobileSubscription()
+•	MobileSubscription(String customerName)
+•	MobileSubscription(String customerName, int dataAllowance)
+•	MobileSubscription(String customerName, int dataAllowance, int callingAllowance)
+When an attribute is not provided, its default value must be used.
+Methods:
+•	double calculateSubscriptionCharge()
+•	double calculateExtraCharge(int dataUsed, int minutesUsed)
+•	double calculateFinalBill(int dataUsed, int minutesUsed)
+•	void displaySubscription()
+All constructors must use constructor chaining wherever applicable.
+Input Format
+The first line contains an integer T representing the initialization type.
+•	T = 1: Default subscription.
+•	T = 2: Customer name.
+•	T = 3: Customer name and data allowance.
+•	T = 4: Customer name, data allowance and calling allowance.
+The last line contains two integers representing the actual data usage in GB and calling usage in minutes.
+Output Format
+The first line contains the customer name.
+The second line contains the allocated data and calling allowances.
+The third line contains the subscription charge.
+The fourth line contains the extra usage charge.
+The fifth line contains the final bill amount.
+Display monetary values rounded to two decimal places.
+Sample Input 1:
+1
+15 80
+Sample Output 1:
+Guest
+20 100
+349.00
+0.00
+349.00
+
+
+
+
+import java.util.Scanner;
+
+class MobileSubscription {
+    String customerName;
+    int dataAllowance;
+    int callingAllowance;
+
+    // Default constructor
+    MobileSubscription() {
+        customerName = "Guest";
+        dataAllowance = 20;
+        callingAllowance = 100;
+    }
+
+    // Constructor with customer name
+    MobileSubscription(String customerName) {
+        this.customerName = customerName;
+        dataAllowance = 20;
+        callingAllowance = 100;
+    }
+
+    // Constructor with customer name and data allowance
+    MobileSubscription(String customerName, int dataAllowance) {
+        this.customerName = customerName;
+        this.dataAllowance = dataAllowance;
+        callingAllowance = 100;
+    }
+
+    // Fully parameterized constructor
+    MobileSubscription(String customerName, int dataAllowance, int callingAllowance) {
+        this.customerName = customerName;
+        this.dataAllowance = dataAllowance;
+        this.callingAllowance = callingAllowance;
+    }
+
+    // Calculates the fixed monthly subscription charge
+    double calculateSubscriptionCharge() {
+        return 99 + (10 * dataAllowance) + (0.50 * callingAllowance);
+    }
+
+    // Calculates extra charges for over-usage
+    double calculateExtraCharge(int dataUsed, int minutesUsed) {
+        double extraData = 0;
+        double extraCalling = 0;
+
+        if (dataUsed > dataAllowance) {
+            extraData = (dataUsed - dataAllowance) * 15;
+        }
+        if (minutesUsed > callingAllowance) {
+            extraCalling = (minutesUsed - callingAllowance) * 1;
+        }
+
+        return extraData + extraCalling;
+    }
+
+    // Calculates the final bill
+    double calculateFinalBill(int dataUsed, int minutesUsed) {
+        return calculateSubscriptionCharge() + calculateExtraCharge(dataUsed, minutesUsed);
+    }
+
+    // Displays subscription details
+    void displaySubscription() {
+        System.out.println(customerName);
+        System.out.println(dataAllowance + " " + callingAllowance);
+    }
+}
+
+public class Main {
+    public static void main(String[] args) {
+        Scanner sc = new Scanner(System.in);
+
+        int T = sc.nextInt();
+        sc.nextLine(); // consume the remaining newline
+
+        MobileSubscription sub = null;
+
+        if (T == 1) {
+            sub = new MobileSubscription();
+        } else if (T == 2) {
+            String name = sc.nextLine().trim();
+            sub = new MobileSubscription(name);
+        } else if (T == 3) {
+            String name = sc.next().trim();
+            int data = sc.nextInt();
+            sub = new MobileSubscription(name, data);
+        } else if (T == 4) {
+            String name = sc.next().trim();
+            int data = sc.nextInt();
+            int calling = sc.nextInt();
+            sub = new MobileSubscription(name, data, calling);
+        }
+
+        int dataUsed = sc.nextInt();
+        int minutesUsed = sc.nextInt();
+
+        sub.displaySubscription();
+        System.out.printf("%.2f%n", sub.calculateSubscriptionCharge());
+        System.out.printf("%.2f%n", sub.calculateExtraCharge(dataUsed, minutesUsed));
+        System.out.printf("%.2f%n", sub.calculateFinalBill(dataUsed, minutesUsed));
+
+        sc.close();
+    }
+}
