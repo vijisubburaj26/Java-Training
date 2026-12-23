@@ -1,0 +1,314 @@
+kuick.io
++35
+You and 39 other viewers
+
+
+Start sharing
+The International Courier Booking System
+
+Difficulty: Basic to Intermediate
+
+Concepts: Parameterized constructors, constructor overloading, this keyword and instance methods.
+
+Problem Statement
+
+An international courier company managed by Christopher provides three different delivery services to its customers. Some customers prefer regular delivery, while others require faster transportation or additional insurance protection for valuable packages.
+
+The company charges ₹40 per kilogram for every package. Express delivery requires an additional charge of ₹100. Customers selecting insured delivery must pay an additional insurance charge equal to 2% of the declared package value.
+
+The booking system must support three different ways of registering a package depending on the information provided by the customer.
+
+When only the package identification number and weight are provided, regular delivery is automatically selected. When an express delivery option is provided, the corresponding delivery charge must be included. When the declared package value is also provided, the insurance charge must be calculated in addition to any applicable express delivery charge.
+
+Write a Java program that creates courier booking objects using different constructors and calculates their final transportation charges.
+
+Class and Method Requirements
+
+Define a class named CourierBooking containing:
+
+Instance variables:
+
+int packageId
+
+double weight
+
+boolean expressDelivery
+
+double declaredValue
+
+Overloaded constructors:
+
+CourierBooking(int packageId, double weight)
+
+CourierBooking(int packageId, double weight, boolean expressDelivery)
+
+CourierBooking(int packageId, double weight, boolean expressDelivery, double declaredValue)
+
+Methods:
+
+double calculateCharge() – Calculates the total delivery charge.
+
+void displayBooking() – Displays the package ID and final charge.
+
+Use the this keyword to initialize instance variables.
+
+Input Format
+
+The first line contains an integer T representing the booking type.
+
+T = 1: Regular booking.
+
+T = 2: Booking with a delivery preference.
+
+T = 3: Booking with a delivery preference and insurance.
+
+For T = 1, the second line contains the package ID and weight.
+
+For T = 2, the second line contains the package ID, weight and express delivery option.
+
+For T = 3, the second line contains the package ID, weight, express delivery option and declared package value.
+
+The express delivery option is represented by 1 for express delivery and 0 for regular delivery.
+
+Output Format
+
+The first line contains the package ID.
+
+The second line contains the total delivery charge rounded to two decimal places.
+
+Sample Input 1:
+
+1
+101 5
+
+Sample Output 1:
+
+101
+200.00
+
+Sample Input 2:
+
+2
+102 3 1
+
+Sample Output 2:
+
+102
+220.00
+
+Sample Input 3:
+
+2
+103 4 0
+
+Sample Output 3:
+
+103
+160.00
+
+Sample Input 4:
+
+3
+104 5 1 10000
+
+Sample Output 4:
+
+104
+500.00
+
+Sample Input 5:
+
+3
+105 2.5 0 5000
+
+Sample Output 5:
+
+105
+200.00
+
+Sample Input 6:
+
+1
+106 0.5
+
+Sample Output 6:
+
+106
+20.00
+
+Constraints
+
+1 ≤ T ≤ 3
+
+1 ≤ packageId ≤ 10⁶
+
+0.5 ≤ weight ≤ 100
+
+0 ≤ declaredValue ≤ 10⁷
+
+The express delivery option must be either 0 or 1.
+
+Constructor overloading must be implemented.
+
+The appropriate constructor must be invoked based on the booking type.
+
+Delivery charges must be calculated inside an instance method.
+
+Expected time complexity: O(1).
+
+Expected auxiliary space complexity: O(1).
+
+Shared with
+kuick.io
+·
+Share something in seconds
+Report
+Footer
+kuick.io
+Internet shortcut for sharing anything.
+
+ERROR
+
+import java.util.*;
+class CourierBooking{
+    int packageId;
+  double weight;
+    boolean expressDelivery;
+double declaredValue;
+    public CourierBooking(int packageId, double weight){
+this.packageId=packageId;
+        this.weight=weight;
+        
+    }
+    public CourierBooking(int packageId, double weight, boolean expressDelivery){
+        this.packageId=packageId;
+        this.weight=weight;
+        this.expressDelivery=expressDelivery;
+        
+    }
+    public CourierBooking(int packageId, double weight, boolean expressDelivery, double declaredValue){
+         this.packageId=packageId;
+        this.weight=weight;
+        this.expressDelivery=expressDelivery;
+        this.declaredValue=declaredValue;
+    }
+    double calculateCharge(){
+        double res=0;
+        res=weight*40;
+if(expressDelivery==1)
+res=res+100;
+if(declaredValue!=0)
+res=res+((declaredValue*2)/100);
+return res;
+}
+    void displayBooking() {
+          System.out.println(packageId+" ");
+        System.out.printf("%.2f"/n,calculateCharge());
+        
+    }
+     
+    public static void main(String arg[]){
+        Scanner sc=new Scanner(System.in);
+        int ch=sc.nextInt();
+        switch(ch){
+            case 1:
+        int packageId1=sc.nextInt();
+  double weight1=sc.nextDouble();
+    boolean expressDelivery1=sc.nextBoolean();
+              CourierBooking cb1=new  CourierBooking(int packageId1, double weight1);
+                cb1.displayBooking();
+                break;
+
+        case 2:
+        int packageId2=sc.nextInt();
+        double weight2=sc.nextDouble();
+        boolean expressDelivery2=sc.nextBoolean();
+        CourierBooking cb2=new  CourierBooking( int packageId2, double weight2, boolean expressDelivery2);
+         cb2.displayBooking();
+         break;
+
+         case 3:
+        int packageId3=sc.nextInt();
+        double weight3=sc.nextDouble();
+        boolean expressDelivery3=sc.nextBoolean();
+        double declaredValue3=sc.nextDouble();
+       CourierBooking cb3=new CourierBooking (int packageId3, double weight3, boolean expressDelivery3, double declaredValue3);
+         cb3.displayBooking();
+         break;
+                
+        }
+        
+    } 
+}
+
+CORRECT CODE 
+
+
+import java.util.*;
+class Bank
+{
+int id=0,exp=0;
+double wei=0,val=0;
+Bank(int id,double wei)
+{
+this.id=id;
+this.wei=wei;
+}
+Bank(int id,double wei,int exp)
+{
+this.id=id;
+this.wei=wei;
+this.exp=exp;
+}
+Bank(int id,double wei,int exp,double val)
+{
+this.id=id;
+this.wei=wei;
+this.exp=exp;
+this.val=val;
+}
+public double calculate()
+{
+double res=0;
+res=wei*40;
+if(exp==1)
+res=res+100;
+if(val!=0)
+res=res+((val*2)/100);
+return res;
+}
+public void print()
+{
+System.out.print(id+" ");
+System.out.printf("%.2f\n",calculate());
+}
+public static void main(String arg[])
+{
+Scanner sc=new Scanner(System.in);
+int ch=sc.nextInt();
+switch(ch)
+{
+case 1:
+int id1=sc.nextInt();
+double w1=sc.nextDouble();
+Bank b1=new Bank(id1,w1);
+b1.print();
+break;
+case 2:
+int id2=sc.nextInt();
+double w2=sc.nextDouble();
+int exp2=sc.nextInt();
+Bank b2=new Bank(id2,w2,exp2);
+b2.print();
+break;
+case 3:
+int id3=sc.nextInt();
+double w3=sc.nextDouble();
+int exp3=sc.nextInt();
+double val=sc.nextDouble();
+Bank b3=new Bank(id3,w3,exp3,val);
+b3.print();
+break;
+}
+}
+}

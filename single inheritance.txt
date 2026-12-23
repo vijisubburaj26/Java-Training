@@ -1,0 +1,194 @@
+import java.util.*;
+class Main{
+    public static void main(String arg[]){
+        Rect r1=new Rect();
+        r1.get(14);
+        r1.print();
+        r1.getRect(10,20);
+        r1.display();
+    }
+}
+public class Circle{
+    int rad=0;
+    public void get(int r){
+        rad=r;
+    }
+    public void print(){
+        System.out.println(3.14*rad*rad);
+    }
+}
+public class Rect extends Circle{
+    int len,br;
+    public void getRect(int l,int b){
+        len=l;
+        br=b;
+    }
+    public void display(){
+        System.out.println(len*br);
+    }
+}
+615.44
+200
+
+
+USING SUPER KEYWORD
+
+import java.util.*;
+class Main{
+    public static void main(String arg[]){
+        Rect r1=new Rect(14,10,20);
+
+        r1.print();
+       
+        r1.display();
+    }
+}
+public class Circle{
+    int rad=0;
+    public Circle(int r){
+        rad=r;
+    }
+    public void print(){
+        System.out.println(3.14*rad*rad);
+    }
+}
+public class Rect extends Circle{
+    int len,br;
+    public  Rect(int r,int l,int b){
+        super(r);
+        len=l;
+        br=b;
+    }
+    public void display(){
+        System.out.println(len*br);
+    }
+}
+
+
+
+OVERRIDING
+
+
+import java.util.*;
+class Main{
+    public static void main(String arg[]){
+        Rect r1=new Rect(14,10,20);
+
+        r1.print();
+       
+        r1.print();
+    }
+}
+public class Circle{
+    int rad=0;
+    public Circle(int r){
+        rad=r;
+    }
+    public void print(){
+        System.out.println(3.14*rad*rad);
+    }
+}
+public class Rect extends Circle{
+    int len,br;
+    public  Rect(int r,int l,int b){
+        super(r);
+        len=l;
+        br=b;
+    }
+    public void print(){
+        System.out.println(len*br);
+    }
+}
+
+
+
+
+
+import java.util.*;
+class Main{
+    public static void main(String arg[]){
+        Rect r1=new Rect(14,10,20);
+
+        r1.print();
+       
+      //  r1.print();
+    }
+}
+public class Circle{
+    int rad=0;
+    public Circle(int r){
+        rad=r;
+    }
+    public void print(){
+         
+        System.out.println(3.14*rad*rad);
+    }
+}
+public class Rect extends Circle{
+    int len,br;
+    public  Rect(int r,int l,int b){
+        super(r);
+        len=l;
+        br=b;
+    }
+    public void print(){
+        System.out.println(len*br);
+                                 super.print();
+
+    }
+}
+
+
+
+FINAL KEYWORD
+
+
+import java.util.*;
+class Main
+{
+public static void main(String arg[])
+{
+Rect r1=new Rect(14,10,20);
+r1.print();
+}
+}
+public final class Circle
+{
+int rad=0;
+public Circle(int r)
+{
+rad=r;
+}
+public void print()
+{
+System.out.println(3.14*rad*rad);
+}
+}
+public class Rect extends Circle
+{
+int len,br;
+public Rect(int r,int l,int b)
+{
+super(r);
+len=l;
+br=b;
+}
+public void print()
+{
+super.print();
+System.out.println(len*br);
+}
+}
+
+OUTPUT
+
+ERROR!
+Main.java:22: error: cannot inherit from final Circle
+public class Rect extends Circle
+                          ^
+1 error
+error: compilation failed
+
+
+
+

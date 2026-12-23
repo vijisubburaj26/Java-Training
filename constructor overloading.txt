@@ -1,0 +1,28 @@
+// Online Java Compiler (Editor)
+// Write and run Java online using this editor.
+import java.util.*;
+class Bank{
+    int bal;
+    public Bank(){
+        bal=0;
+    }
+    public Bank(int b){
+        bal=b;
+    }
+    public void  display(){
+        System.out.println("balance"+bal);
+    }
+    public static void main(String[] args) {
+       Scanner sc= new Scanner(System.in);
+        int ch=sc.nextInt();
+        if(ch==1){
+            Bank b1=new Bank();
+            b1.display();
+        }
+        if(ch==2){
+            b=sc.nextInt();
+            Bank b2=new Bank(b);
+            b2.display();
+        }
+    }
+}
