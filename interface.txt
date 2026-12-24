@@ -1,0 +1,38 @@
+import java.util.Scanner;
+class Main{
+    public static void main(String arg[]){
+        Scanner sc = new Scanner(System.in);
+    int ch=nextInt();
+        switch(ch){
+            case 1:
+                vehicle v1=new bike();
+                int n=sc.nextInt();
+                v1.engine(n);
+                break;
+            case 2:
+                electric e1=new bike();
+                int chd=sc.nextInt();
+                e1.charge(chd);
+                break;
+                
+        }
+    }
+}
+interface vehicle {
+  public  void engine();
+}
+interface electric {
+    public void charge();
+}
+class bike implements vehicle,electric {
+   public void engine(int ch){
+       // n=sc.nextInt();
+        if(ch==1)
+        System.out.println("petrol");
+            if(ch==2)
+            System.out.println("deisel");
+    }
+  public  void charge(){
+        System.out.println("electric charge");
+    }
+}

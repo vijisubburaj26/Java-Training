@@ -1,0 +1,33 @@
+
+import java.util.*;
+public class Main{
+     public static void main(String[] args) {
+    Scanner sc = new Scanner(System.in);
+        
+           Academic ad=new Student();
+                 ad.grade();
+          Sports sp=new Student
+               int n=sc.nextInt();
+                 sp.session(n);
+        
+         }
+    }
+interface Academic{
+    void grade();
+}
+interface Sports{
+    void  session();
+}
+public class  Student implements Academic,Sports{
+    int ch=sc.nextInt();
+    void grade(){
+            System.out.println("pass");
+        }
+    void session(){
+        int n=sc.nextInt();
+        if(n!=0)
+            System.out.println("medal"+n);
+        else
+            System.out.println("no medal");
+    }
+}
