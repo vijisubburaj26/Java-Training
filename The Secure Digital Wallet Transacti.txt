@@ -1,0 +1,195 @@
+The Secure Digital Wallet Transaction Network
+Difficulty: Advanced
+Concepts: Encapsulation, private variables, getters, constructors, object interaction, passing objects as arguments and methods returning boolean values.
+Problem Statement
+A financial technology organization managed by Sebastian introduces a secure digital wallet platform that allows registered customers to store and transfer money electronically.
+Every customer receives a unique wallet identification number and an initial wallet balance. The platform allows customers to deposit money, withdraw money and transfer money directly to another registered customer.
+The security engineer, Aishwarya, identifies an important requirement: no external component should be allowed to modify a customer's wallet balance directly. Every financial operation must be processed through controlled methods belonging to the wallet object.
+A deposit is successful only when the deposited amount is positive. A withdrawal is successful only when the requested amount is positive and the wallet contains sufficient funds.
+During a transfer, the source wallet must have sufficient funds, the transfer amount must be positive, and the source and destination wallets must be different.
+Whenever a transaction fails, all wallet balances must remain unchanged.
+The organization also wants to identify the total number of successful and failed transactions processed by the system.
+Given the initial wallet information and a sequence of transactions, write a Java program to simulate the secure digital wallet platform.
+Class and Method Requirements
+Define a class named DigitalWallet.
+Private instance variables:
+•	int walletId
+•	String ownerName
+•	long balance
+Private static variables:
+•	int successfulTransactions
+•	int failedTransactions
+Constructor:
+- DigitalWallet(int walletId, String ownerName, long balance)
+Getter methods:
+•	int getWalletId()
+•	String getOwnerName()
+•	long getBalance()
+Transaction methods:
+•	boolean deposit(long amount) – Adds money to the wallet if the amount is valid.
+•	boolean withdraw(long amount) – Removes money if the amount is valid and sufficient funds exist.
+•	boolean transfer(DigitalWallet receiver, long amount) – Transfers money from the current wallet to the receiver's wallet.
+Additional methods:
+•	void displayWallet() – Displays the wallet ID, owner name and available balance.
+•	static void displayTransactionSummary() – Displays the number of successful and failed transactions.
+Every requested transaction must update the transaction statistics exactly once, including transfers.
+Object Interaction Illustration
+One wallet object is passed as an argument to the transaction method of another wallet object.
+Input Format
+The first line contains two integers N and Q representing the number of wallets and the number of transactions.
+The next N lines contain the wallet ID, owner name and initial balance.
+The next Q lines contain transaction information in one of the following formats:
+Transaction	Input format
+Deposit	D WalletId Amount
+Withdrawal	W WalletId Amount
+Transfer	T SourceId DestinationId Amount
+All wallet IDs appearing in transactions are guaranteed to exist.
+Output Format
+For each transaction, print Success or Failed on a separate line.
+After processing all transactions, print the wallet ID, owner name and final balance of every wallet in the original input order.
+The last line contains two space-separated integers representing the number of successful and failed transactions, respectively.
+Sample Input 1:
+2 3
+101 Arun 1000
+102 Meera 500
+D 101 200
+W 102 100
+T 101 102 300
+Sample Output 1:
+Success
+Success
+Success
+101 Arun 900
+102 Meera 700
+3 0
+Sample Input 2:
+2 3
+201 John 500
+202 David 100
+W 201 600
+T 202 201 200
+D 201 100
+Sample Output 2:
+Failed
+Failed
+Success
+201 John 600
+202 David 100
+1 2
+
+
+
+
+
+
+
+
+
+
+
+
+// Online Java Compiler (Editor)
+// Write and run Java online using this editor.
+import java.util.*;
+class DigitalWallet  {
+    private int walletId;
+private	String ownerName;
+private	long balance;
+ private static int successfulTransactions = 0;
+    private static int failedTransactions = 0;
+   public class DigitalWallet(int walletId, String ownerName, long balance){
+   this.walletId=walletId;
+   this.ownerName=ownerName;
+   this.balance=balance;
+   public int getWalletId() {
+        return walletId;
+    }
+
+    public String getOwnerName() {
+        return ownerName;
+    }
+
+    public long getBalance() {
+        return balance;
+    }
+     public boolean deposit(long amount) {
+        if (amount > 0) {
+            balance += amount;
+            successfulTransactions++;
+            return true;
+        }
+        failedTransactions++;
+        return false;
+    }
+
+    public boolean withdraw(long amount) {
+        if (amount > 0 && balance >= amount) {
+            balance -= amount;
+            successfulTransactions++;
+            return true;
+        }
+        failedTransactions++;
+        return false;
+    }
+   public boolean transfer(DigitalWallet receiver, long amount) {
+        
+        if (receiver != null && amount > 0 && balance >= amount) {
+            this.balance -= amount;
+            receiver.balance += amount;
+            successfulTransactions++;
+            return true;
+        }
+        failedTransactions++;
+        return false;
+    }
+
+  
+    public void displayWallet() {
+        System.out.println("Wallet ID: " + walletId + ", Owner: " + ownerName + ", Balance: " + balance);
+    }
+
+    public static void displayTransactionSummary() {
+        System.out.println("Successful Transactions: " + successfulTransactions);
+        System.out.println("Failed Transactions: " + failedTransactions);
+    }
+}
+
+public class Main {
+    public static void main(String[] args) {
+       
+        DigitalWallet w1 = new DigitalWallet(101, "Arun", 5000);
+        DigitalWallet w2 = new DigitalWallet(102, "Priya", 2000);
+
+       
+        w1.deposit(1500);          
+        w1.withdraw(8000);         
+        w1.transfer(w2, 2000);     
+
+        w1.displayWallet();
+        w2.displayWallet();
+
+       
+        DigitalWallet.displayTransactionSummary();
+    }
+}
+
+
+  public class Main {
+    public static void main(String[] args) {
+        
+        DigitalWallet w1 = new DigitalWallet(101, "Arun", 5000);
+        DigitalWallet w2 = new DigitalWallet(102, "Priya", 2000);
+
+      
+        w1.deposit(1500);       
+        w1.withdraw(8000);       
+        w1.transfer(w2, 2000);    
+      
+        w1.displayWallet();
+        w2.displayWallet();
+
+      
+        DigitalWallet.displayTransactionSummary();
+    }
+}
+
