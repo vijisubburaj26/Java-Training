@@ -1,0 +1,28 @@
+import java.net.*;
+import java.io.*;
+class chatClient
+{
+public static void main (String args[]) throws Exception
+{
+Socket s ;
+DataInputStream dis;
+PrintStream p;
+InetAddress i = InetAddress.getLocalHost();
+String msg ;
+s = new Socket (i,1711) ;
+dis = new DataInputStream(s.getInputStream());
+p = new PrintStream(s.getOutputStream());
+DataInputStream uin = new DataInputStream (System.in) ;
+String str;
+System.out.print( "Enter the message : " ) ;
+str = uin.readLine();
+while(!(str.equalsIgnoreCase("end")))
+{
+p.println(str);
+msg=dis.readLine();
+System.out.println( "Message from Server : " + msg ) ;
+System.out.print( "Enter the message : " ) ;
+str = uin.readLine() ;
+}
+}
+}
