@@ -1,0 +1,134 @@
+The Historical Transaction Investigation
+
+Concepts: First occurrence, last occurrence and modified binary search.
+
+Problem Statement
+
+A financial investigation department managed by Mr. Christopher maintains historical transaction records arranged in ascending order of transaction amounts.
+
+During an investigation, the financial analyst, Nivetha, identifies a suspicious transaction amount that may appear multiple times in the database.
+
+The department wants to retrieve the entire range of records associated with that particular transaction amount.
+
+However, some transaction amounts appear thousands of times. Searching through every occurrence individually would delay the investigation.
+
+Develop an efficient program to determine the starting position, ending position and total number of records containing the specified transaction amount.
+
+Input Format
+
+The first line contains an integer N.
+
+The second line contains N transaction amounts sorted in non-decreasing order.
+
+The third line contains the transaction amount K to be searched.
+
+Output Format
+
+Print the first occurrence index, last occurrence index and total number of occurrences.
+
+If the transaction amount does not exist, print -1 -1 0.
+
+Target = 20, First occurrence = 1, Last occurrence = 4
+
+Sample Input 1:
+
+7
+10 20 20 20 20 30 40
+20
+
+Sample Output 1:
+
+1 4 4The Historical Transaction Investigation
+
+Concepts: First occurrence, last occurrence and modified binary search.
+
+Problem Statement
+
+A financial investigation department managed by Mr. Christopher maintains historical transaction records arranged in ascending order of transaction amounts.
+
+During an investigation, the financial analyst, Nivetha, identifies a suspicious transaction amount that may appear multiple times in the database.
+
+The department wants to retrieve the entire range of records associated with that particular transaction amount.
+
+However, some transaction amounts appear thousands of times. Searching through every occurrence individually would delay the investigation.
+
+Develop an efficient program to determine the starting position, ending position and total number of records containing the specified transaction amount.
+
+Input Format
+
+The first line contains an integer N.
+
+The second line contains N transaction amounts sorted in non-decreasing order.
+
+The third line contains the transaction amount K to be searched.
+
+Output Format
+
+Print the first occurrence index, last occurrence index and total number of occurrences.
+
+If the transaction amount does not exist, print -1 -1 0.
+
+Target = 20, First occurrence = 1, Last occurrence = 4
+
+Sample Input 1:
+
+7
+10 20 20 20 20 30 40
+20
+
+Sample Output 1:
+
+1 4 4
+
+
+
+
+
+
+
+
+
+
+
+
+import java.util.*;
+class Main{
+    public static int binary(int arr[],int l,int r,int key,boolean f,int ans){
+        if(l>r)
+            return -1;
+        int m=(l+r)/2;
+        if(arr[m]==key)
+        {
+          if(!f)
+            return binary(arr,l,m-1,key,f,m);
+            else 
+                return binary(arr,m+1,r,key,f,m);
+            
+        }
+           
+        else if(arr[m]<key)
+            return binary(arr,m+1,r,key,f,ans);
+        else {
+           return binary(arr,l,m-1,key,f,ans);
+        }
+    }
+    public static void main(String[] args) {
+        Scanner sc = new Scanner(System.in);
+        int n=sc.nextInt();
+        int arr[]=new int[n];
+        for(int i=0;i<n;i++)
+            arr[i]=sc.nextInt();
+       int  key=sc.nextInt();
+       // int ans=sc.nextInt();
+         int l=0,r=n-1;
+       int first=binary(arr,l,r,key,false,-1);
+      int last =binary(arr,l,r,key,true,-1);
+              if(first!=-1 && last!=-1)
+                 System.out.println(first+" "+last+" "+(last-first+1));
+               // System.out.println(binary(arr,l,r,key,ans));
+                else {
+                    System.out.println("-1 -1 0");
+                }
+            //}
+        }
+    }
